@@ -1,0 +1,12 @@
+# traefik.yml
+api:
+  insecure: true
+entryPoints:
+  web:
+    address: ":80"
+# providers:
+#   docker: {}
+providers:
+  docker:
+    defaultRule: "Host(`{{ .Name }}.{{ index .Labels \"customLabel\"}}`)"
+    # defaultRule: "Host(`{{ normalize .Name }}.docker.localhost`)"
